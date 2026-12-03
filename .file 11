@@ -1,0 +1,13 @@
+Q11. List TIMSIs that were never delivered
+
+SELECT TIMSI
+FROM OTA_REPORT
+GROUP BY TIMSI
+HAVING SUM(
+    CASE
+        WHEN DLR_STATUS = 'DELIVERED'
+             AND MDT IS NOT NULL
+        THEN 1
+        ELSE 0
+    END
+) = 0;

@@ -1,0 +1,6 @@
+Q2. What do the HLR, VLR/MSC and SMSC each do in a mobile network?
+Answer:
+1. HLR (Home Location Register): Stores permanent subscriber information, including IMSI, MSISDN, subscribed services and current location information.
+2. VLR (Visitor Location Register): Temporarily stores subscriber information for users currently visiting an MSC area.
+3. MSC (Mobile Switching Centre): Manages voice calls, mobility and SMS delivery to mobile subscribers.
+4. SMSC (Short Message Service Centre): Stores, forwards and manages SMS messages until successful delivery or expiry.

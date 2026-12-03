@@ -1,0 +1,82 @@
+Q10. Calculate slot count, percentage and cumulative percentage
+
+WITH delivery AS (
+    SELECT
+        TIMSI,
+        TIMESTAMPDIFF(
+            SECOND,
+            MIN(CDT),
+            MAX(MDT)
+        ) / 60.0 AS delivery_minutes
+    FROM OTA_REPORT
+    WHERE DLR_STATUS = 'DELIVERED'
+      AND MDT IS NOT NULL
+    GROUP BY TIMSI
+),
+
+slots AS (
+    SELECT
+        CASE
+            WHEN delivery_minutes < 5 THEN '0-5 min'
+            WHEN delivery_minutes < 10 THEN '5-10 min'
+            WHEN delivery_minutes < 15 THEN '10-15 min'
+            WHEN delivery_minutes < 60 THEN '15-60 min'
+            ELSE 'Over 60 min'
+        END AS time_slot,
+
+        CASE
+            WHEN delivery_minutes < 5 THEN 1
+            WHEN delivery_minutes < 10 THEN 2
+            WHEN delivery_minutes < 15 THEN 3
+            WHEN delivery_minutes < 60 THEN 4
+            ELSE 5
+        END AS slot_order
+
+    FROM delivery
+),
+
+counts AS (
+    SELECT
+        slot_order,
+        time_slot,
+        COUNT(*) AS timsi_count
+    FROM slots
+    GROUP BY slot_order, time_slot
+),
+
+all_slots AS (
+    SELECT 1 AS slot_order, '0-5 min' AS time_slot
+    UNION ALL SELECT 2, '5-10 min'
+    UNION ALL SELECT 3, '10-15 min'
+    UNION ALL SELECT 4, '15-60 min'
+    UNION ALL SELECT 5, 'Over 60 min'
+),
+
+summary AS (
+    SELECT
+        a.slot_order,
+        a.time_slot,
+        COALESCE(c.timsi_count, 0) AS timsi_count
+    FROM all_slots a
+    LEFT JOIN counts c
+        ON a.slot_order = c.slot_order
+)
+
+SELECT
+    time_slot,
+    timsi_count,
+
+    ROUND(
+        timsi_count * 100.0 /
+        SUM(timsi_count) OVER (), 2
+    ) AS percentage,
+
+    ROUND(
+        SUM(timsi_count) OVER (
+            ORDER BY slot_order
+        ) * 100.0 /
+        SUM(timsi_count) OVER (), 2
+    ) AS cumulative_percentage
+
+FROM summary
+ORDER BY slot_order;

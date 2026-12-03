@@ -1,0 +1,9 @@
+Q5. What happens when an SMS cannot be delivered because the subscriber is absent? Explain Message Waiting Data (MWD) and Alert Service Centre.
+Answer:
+
+When an SMS cannot be delivered because the subscriber's mobile phone is switched off or unavailable, the SMSC temporarily stores the message and attempts delivery later.
+1. Message Waiting Data (MWD): The HLR maintains information indicating that an SMS is waiting for an unavailable subscriber.
+2. When the subscriber becomes available again, the network updates the subscriber's status.
+3. Alert Service Centre: The HLR sends an alert to the SMSC to inform it that the subscriber is reachable again.
+4. The SMSC retries delivery of the stored SMS message.
+This mechanism helps ensure that messages are delivered when subscribers become available.

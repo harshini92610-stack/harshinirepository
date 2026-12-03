@@ -1,0 +1,62 @@
+14. TBCD decoding and encoding
+Create a Python file named tbcd.py.
+
+def decode_tbcd(hex_string):
+    digits = ""
+
+    # Convert hexadecimal string into bytes
+    hex_string = hex_string.replace(" ", "")
+    data = bytes.fromhex(hex_string)
+
+    for byte in data:
+        low = byte & 0x0F
+        high = (byte >> 4) & 0x0F
+
+        # Decode lower nibble
+        if low <= 9:
+            digits += str(low)
+
+        # Decode upper nibble
+        if high <= 9:
+            digits += str(high)
+        elif high == 15:
+            break
+
+    return digits
+
+
+def encode_tbcd(number):
+    result = []
+
+    # Validate input
+    if not number.isdigit():
+        raise ValueError("Input must contain only digits")
+
+    # Add filler F for odd number of digits
+    if len(number) % 2 != 0:
+        number += "F"
+
+    # Encode two digits per byte
+    for i in range(0, len(number), 2):
+        first = number[i]
+        second = number[i + 1]
+
+        byte = int(second, 16) * 16 + int(first, 16)
+
+        result.append(f"{byte:02X}")
+
+    return " ".join(result)
+
+
+# Testing decode function
+decoded = decode_tbcd("00 01 01 21 43 65 87 F9")
+
+print("Decoded IMSI:", decoded)
+
+# Testing encode function
+encoded = encode_tbcd("001010123456789")
+
+print("Encoded TBCD:", encoded)
+expected output
+Decoded IMSI: 001010123456789
+Encoded TBCD: 00 01 01 21 43 65 87 F9

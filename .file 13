@@ -1,0 +1,118 @@
+Q13. Python program for slot table and bar chart
+This program:
+1. Reads the CSV file.
+2. Calculates delivery time for each TIMSI.
+3. Categorizes TIMSIs into five time slots.
+4. Prints count, percentage and cumulative percentage.
+5. Creates a bar chart named ota_slots.png.
+6. Handles failed and NULL delivery records.
+First, install the required libraries:
+pip install pandas matplotlib
+Create a file named ota_analysis.py
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Read CSV file
+df = pd.read_csv("ota_report_sample.csv")
+
+# Convert date columns
+df["CDT"] = pd.to_datetime(df["CDT"], errors="coerce")
+df["MDT"] = pd.to_datetime(df["MDT"], errors="coerce")
+
+# Consider only successfully delivered messages
+delivered = df[
+    (df["DLR_STATUS"] == "DELIVERED") &
+    (df["MDT"].notna()) &
+    (df["CDT"].notna())
+].copy()
+
+# Calculate delivery time for each TIMSI
+delivery = delivered.groupby("TIMSI").agg(
+    first_cdt=("CDT", "min"),
+    last_mdt=("MDT", "max")
+)
+
+delivery["minutes"] = (
+    delivery["last_mdt"] - delivery["first_cdt"]
+).dt.total_seconds() / 60
+
+# Define time slots
+def get_slot(minutes):
+    if minutes < 5:
+        return "0-5 min"
+    elif minutes < 10:
+        return "5-10 min"
+    elif minutes < 15:
+        return "10-15 min"
+    elif minutes < 60:
+        return "15-60 min"
+    else:
+        return "Over 60 min"
+
+delivery["slot"] = delivery["minutes"].apply(get_slot)
+
+# Slot order
+slot_order = [
+    "0-5 min",
+    "5-10 min",
+    "10-15 min",
+    "15-60 min",
+    "Over 60 min"
+]
+
+# Calculate count
+counts = (
+    delivery["slot"]
+    .value_counts()
+    .reindex(slot_order, fill_value=0)
+)
+
+total = counts.sum()
+
+# Calculate percentage
+percentage = counts / total * 100 if total else counts.astype(float)
+
+# Calculate cumulative percentage
+cumulative = percentage.cumsum()
+
+# Create result table
+result = pd.DataFrame({
+    "Slot": slot_order,
+    "TIMSI Count": counts.values,
+    "Percentage": percentage.values.round(2),
+    "Cumulative Percentage": cumulative.values.round(2)
+})
+
+print("\nOTA Delivery Slot Analysis")
+print(result.to_string(index=False))
+
+# Generate bar chart
+plt.figure(figsize=(9, 5))
+
+plt.bar(
+    slot_order,
+    percentage.values
+)
+
+plt.xlabel("Delivery Time Slots")
+plt.ylabel("Percentage (%)")
+plt.title("OTA Delivery Slot Percentages")
+plt.xticks(rotation=20)
+plt.tight_layout()
+
+plt.savefig("ota_slots.png")
+plt.show()
+
+print("\nChart saved as ota_slots.png")
+Expected output:
+
+Successful sample-data result
+Slot	Count	Percentage	Cumulative %
+0–5 min	3	42.86%	42.86%
+5–10 min	1	14.29%	57.14%
+10–15 min	1	14.29%	71.43%
+15–60 min	1	14.29%	85.71%
+Over 60 min	1	14.29%	100%
+
+The percentages are based on seven successfully delivered TIMSIs. The failed TIMSI is excluded.

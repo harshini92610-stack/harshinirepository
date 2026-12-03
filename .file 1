@@ -1,0 +1,12 @@
+
+Q1. List the layers of the SS7 protocol stack (MTP1–3, SCCP, TCAP, MAP) and explain their functions. How does SIGTRAN (SCTP/M3UA) carry SS7 over IP?
+Answer:
+
+The SS7 protocol stack consists of the following layers:
+1. MTP Level 1: Defines the physical, electrical and functional characteristics of the signalling link.
+2. MTP Level 2: Provides reliable message transfer, error detection and retransmission.
+3. MTP Level 3: Handles message routing, network management and signalling traffic distribution.
+4. SCCP (Signalling Connection Control Part): Provides advanced routing using Global Titles and supports connection-oriented and connectionless services.
+5. TCAP (Transaction Capabilities Application Part): Supports transactions and exchanges information between network applications.
+6. MAP (Mobile Application Part): Handles mobile network services such as SMS, roaming, authentication and subscriber management.
+SIGTRAN: SIGTRAN carries SS7 signalling over IP networks. SCTP provides reliable transport, while M3UA transfers MTP3 user messages over SCTP.

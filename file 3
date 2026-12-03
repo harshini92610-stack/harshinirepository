@@ -1,0 +1,6 @@
+Q3. What is the difference between IMSI and MSISDN? Which one does the network use for routing inside the core network?
+Answer:
+- IMSI (International Mobile Subscriber Identity): A unique identification number assigned to a SIM card. It is used by the mobile network to identify and authenticate subscribers.
+- MSISDN (Mobile Station International Subscriber Directory Number): The mobile phone number used by people to make calls and send SMS messages.
+- IMSI identifies the subscriber within the mobile network, whereas MSISDN identifies the subscriber's telephone number.
+- The network uses IMSI for internal subscriber identification and mobility management. SMS routing may initially use MSISDN to locate the subscriber through the HLR.

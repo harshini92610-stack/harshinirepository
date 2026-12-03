@@ -1,0 +1,29 @@
+Q9. Calculate delivery time in seconds and minutes
+Delivery time is calculated from the first CDT to the last successful MDT for each TIMSI.
+
+SELECT
+    TIMSI,
+    MIN(CDT) AS FIRST_CDT,
+    MAX(MDT) AS LAST_MDT,
+
+    TIMESTAMPDIFF(
+        SECOND,
+        MIN(CDT),
+        MAX(MDT)
+    ) AS DELIVERY_SECONDS,
+
+    ROUND(
+        TIMESTAMPDIFF(
+            SECOND,
+            MIN(CDT),
+            MAX(MDT)
+        ) / 60.0,
+        2
+    ) AS DELIVERY_MINUTES
+
+FROM OTA_REPORT
+WHERE DLR_STATUS = 'DELIVERED'
+  AND MDT IS NOT NULL
+
+GROUP BY TIMSI
+ORDER BY TIMSI;

@@ -1,0 +1,17 @@
+sequenceDiagram
+    participant SMSC
+    participant HLR
+    participant MSC as MSC/VLR
+    participant MS as Handset
+
+    SMSC->>HLR: SendRoutingInfoForSM (SRI-SM)
+    HLR->>MSC: Obtain subscriber routing information
+    MSC-->>HLR: MSC address
+    HLR-->>SMSC: SRI-SM Response
+
+    SMSC->>MSC: MT-ForwardSM
+    MSC->>MS: Deliver SMS
+    MS-->>MSC: SMS Delivery Acknowledgement
+    MSC-->>SMSC: MT-ForwardSM Response
+
+    SMSC->>SMSC: Generate Delivery Report

@@ -1,0 +1,9 @@
+Q15. Technical analysis
+This question requires a written answer rather than code.
+
+Answer (within 200 words):
+
+Three likely technical reasons for the delivery difference are:
+1. Network integration: Operator A has its own HLR and SMSC, allowing better coordination and faster communication. Operator B depends on third-party platforms, which may introduce delays.
+2. Routing delays: Incorrect Global Title Translation (GTT), inefficient routing and additional network hops can increase SMS delivery time.
+3. Processing and congestion: Third-party systems may experience high traffic, processing delays, database latency and limited capacity.

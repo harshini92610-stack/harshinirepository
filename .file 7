@@ -1,0 +1,27 @@
+sequenceDiagram
+    participant SIM
+    participant MSC as MSC/VLR
+    participant HLR
+    participant AuC
+    participant SMSC
+
+    SIM->>MSC: Initial Attach (TIMSI)
+    MSC->>HLR: SendAuthenticationInfo
+    HLR->>AuC: Request authentication vectors
+    AuC-->>HLR: Authentication vectors
+    HLR-->>MSC: Authentication response
+
+    MSC->>HLR: UpdateLocation
+    HLR->>MSC: InsertSubscriberData
+    MSC-->>HLR: InsertSubscriberData Ack
+    HLR-->>MSC: UpdateLocation Ack
+
+    SMSC->>HLR: SRI-SM
+    HLR-->>SMSC: SRI-SM Response
+
+    SMSC->>MSC: MT-ForwardSM
+    MSC->>SIM: OTA Configuration SMS
+    SIM-->>MSC: Delivery acknowledgement
+    MSC-->>SMSC: MT-ForwardSM Response
+
+    SMSC-->>SMSC: Generate delivery report

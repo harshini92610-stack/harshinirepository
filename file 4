@@ -1,0 +1,6 @@
+Q4. What are a Global Title (GT) and Global Title Translation (GTT), and why does SCCP need them?
+Answer:
+- Global Title (GT): A globally formatted address used to identify a destination in an SS7 network.
+- Global Title Translation (GTT): The process of translating a Global Title into a destination point code and subsystem number.
+- SCCP uses Global Title Translation to identify the correct network destination for signalling messages.
+- It helps route messages between different operators and networks without requiring the sender to know the exact destination address.
